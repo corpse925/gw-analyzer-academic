@@ -1,0 +1,38 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build GW-Analyzer",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
+                "-pedantic",
+                "-iquote",
+                "include",
+                "src/main.cpp",
+                "src/blackhole.cpp",
+                "src/merger.cpp",
+                "src/signal.cpp",
+                "src/statistics.cpp",
+                "src/fourier.cpp",
+                "src/recursive_analysis.cpp",
+                "src/event_detection.cpp",
+                "-o",
+                "build/gw_analyzer"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        }
+    ]
+}
