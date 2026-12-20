@@ -4,21 +4,15 @@
 
 This document describes the testing strategy and validation results for GW-Analyzer Academic Edition.
 
-The project uses independent test programs for each of its seven modules, followed by integration testing of the complete application.
+The project uses independent test programs for each of its seven modules, followed by integration testing of the complete interactive application.
 
 ## 2. Testing Strategy
 
-The following testing approaches are used:
-
 ### 2.1 Unit Testing
-
-Each module is tested independently to verify that its functions produce the expected results.
+Each module is tested independently to verify that its functions produce expected results.
 
 ### 2.2 Input Validation Testing
-
-Tests verify that functions handle invalid inputs correctly.
-
-Examples include:
+Tests cover:
 - Null pointers.
 - Invalid black hole masses.
 - Invalid sample counts.
@@ -28,26 +22,18 @@ Examples include:
 - Invalid detection thresholds.
 
 ### 2.3 Numerical Testing
-
-Numerical algorithms are tested using known inputs and expected mathematical results.
-
-Examples include:
+Numerical algorithms are tested using known inputs and expected mathematical results, including:
 - Schwarzschild radius calculations.
 - Statistical calculations.
 - Fourier transform results.
 - Recursive maximum and minimum calculations.
 
 ### 2.4 Integration Testing
-
-The main application is executed to verify that all seven modules work together.
-
-The application accepts binary black hole masses and processes the resulting synthetic gravitational-wave signal through the complete analysis pipeline.
+The complete interactive application is compiled and executed to verify that all seven modules work together.
 
 ---
 
 ## 3. Module Test Results
-
-The following results were obtained from the independent module test suites.
 
 | Module | Test Cases Passed |
 |---|---:|
@@ -74,7 +60,6 @@ The following results were obtained from the independent module test suites.
 ## 4. Module Testing Details
 
 ### Module 01: Binary Black Hole Configuration
-
 Testing verifies:
 - Black hole mass validation.
 - Binary system creation.
@@ -85,7 +70,6 @@ Testing verifies:
 Result: 5 tests passed.
 
 ### Module 02: Merger Simulation
-
 Testing verifies:
 - Valid merger simulation.
 - Initial total mass.
@@ -97,7 +81,6 @@ Testing verifies:
 Result: 9 tests passed.
 
 ### Module 03: Signal Generation
-
 Testing verifies:
 - Signal generation.
 - Sample count.
@@ -110,7 +93,6 @@ Testing verifies:
 Result: 12 tests passed.
 
 ### Module 04: Statistical Signal Analysis
-
 Testing verifies:
 - Mean.
 - Minimum and maximum.
@@ -124,7 +106,6 @@ Testing verifies:
 Result: 20 tests passed.
 
 ### Module 05: Fourier Transform
-
 Testing verifies:
 - DFT calculation.
 - Real and imaginary components.
@@ -137,7 +118,6 @@ Testing verifies:
 Result: 20 tests passed.
 
 ### Module 06: Recursive Signal Analysis
-
 Testing verifies:
 - Recursive maximum.
 - Recursive minimum.
@@ -149,7 +129,6 @@ Testing verifies:
 Result: 20 tests passed.
 
 ### Module 07: Event Detection
-
 Testing verifies:
 - Threshold-based detection.
 - Event start and end indices.
@@ -166,22 +145,41 @@ Result: 20 tests passed.
 
 ## 5. Integration Testing
 
-The complete application was compiled and executed successfully.
+The interactive command-line application was compiled and executed successfully.
 
-A demonstration input was:
+The application provides nine operational choices and an exit option:
 
-Primary black hole mass: 55 solar masses  
-Secondary black hole mass: 89 solar masses
+1. Configure Binary Black Hole System
+2. Calculate Black Hole Properties
+3. Run Merger Simulation
+4. Generate Gravitational Wave Signal
+5. Statistical Signal Analysis
+6. Fourier Transform Analysis
+7. Recursive Signal Analysis
+8. Gravitational Wave Event Detection
+9. Run Complete Analysis
+0. Exit
 
-Selected output:
+The application maintains the results of completed operations and checks prerequisites before executing dependent modules.
 
-- Total mass: 144 solar masses.
-- Radiated mass equivalent: 7.2 solar masses.
-- Final black hole mass: 136.8 solar masses.
+### Demonstration Results
+
+The application was tested with the following configuration:
+
+- Primary black hole mass: 29 solar masses
+- Secondary black hole mass: 34 solar masses
+- Signal duration: 2.0 seconds
+- Time step: 0.002 seconds
+- Detection threshold: 5e-21
+
+Selected output from the demonstration:
+
+- Total mass: 63 solar masses.
+- Radiated mass equivalent: 3.15 solar masses.
+- Final black hole mass: 59.85 solar masses.
 - Signal samples: 1001.
 - Sampling frequency: 500 Hz.
-- Nyquist frequency: 250 Hz.
-- Frequency resolution: 0.4995 Hz.
+- RMS strain: approximately 2.52191e-21.
 - Dominant frequency: approximately 95.4046 Hz.
 - Detected threshold excursions: 24.
 
@@ -204,7 +202,7 @@ Compilation options:
 
 Each module has an independent test executable.
 
-The complete regression test suite was executed successfully.
+All seven test executables compiled successfully, and the complete regression test suite was executed.
 
 ---
 
@@ -224,9 +222,9 @@ These require additional scientific validation and real-world datasets.
 
 ## 8. Conclusion
 
-GW-Analyzer Academic Edition successfully passed all 106 tests across its seven independent modules.
+GW-Analyzer Academic Edition successfully passed all 106 tests across its seven independent modules, with zero failures.
 
-The complete application also executed successfully through its integrated processing pipeline.
+The interactive application also executed successfully, demonstrating the integration of all seven modules.
 
 The current test results demonstrate functional correctness for the implemented test cases.
 
